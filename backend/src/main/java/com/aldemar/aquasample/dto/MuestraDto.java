@@ -88,6 +88,9 @@ public record MuestraDto(
 
         @Schema(description = "Ajuste manual del operador sobre el conteo; puede ser negativo. "
                 + "cantidad = conteoMarcas + ajusteManual. Opcional", example = "2")
-        Integer ajusteManual
+        Integer ajusteManual,
+
+        @Size(max = 20000, message = "Demasiadas marcas")
+        String marcasJson
 ) {
 }

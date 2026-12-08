@@ -48,7 +48,12 @@ class AppViewModelFactory(
             NewSampleViewModel(muestraRepository, muestraIdEditar = muestraId) as T
 
         modelClass.isAssignableFrom(HistorialViewModel::class.java) ->
-            HistorialViewModel(muestraRepository, estadoInicial = estadoHistorial) as T
+            HistorialViewModel(
+                muestraRepository,
+                estadoInicial = estadoHistorial,
+                soloOperador = com.aldemar.aquamuestra.ui.theme.SessionManager.currentUser
+                    ?.takeIf { it.role == com.aldemar.aquamuestra.data.local.UserRole.OPERARIO }?.name
+            ) as T
 
         modelClass.isAssignableFrom(DetalleMuestraViewModel::class.java) ->
             DetalleMuestraViewModel(

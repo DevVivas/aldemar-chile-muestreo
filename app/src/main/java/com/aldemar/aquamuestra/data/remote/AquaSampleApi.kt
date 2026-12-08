@@ -45,6 +45,10 @@ interface AquaSampleApi {
     @PATCH("api/muestras/{id}/estado")
     suspend fun cambiarEstado(@Path("id") id: String, @Body cambio: CambioEstadoDto): MuestraDto
 
+    @retrofit2.http.Streaming
+    @GET("api/muestras/{id}/foto")
+    suspend fun descargarFoto(@Path("id") id: String): okhttp3.ResponseBody
+
     /** Sube la foto como formulario multipart con el campo "archivo". */
     @Multipart
     @POST("api/muestras/{id}/foto")

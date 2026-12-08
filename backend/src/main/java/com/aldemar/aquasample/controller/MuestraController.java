@@ -217,8 +217,10 @@ public class MuestraController {
     })
     public Map<String, String> subirFoto(
             @Parameter(description = "UUID completo o ID corto (8 primeros caracteres, ej. A9DDA450)") @PathVariable String id,
-            @Parameter(description = "Imagen JPEG o PNG (máx. 5 MB)") @RequestPart("archivo") MultipartFile archivo
+            @Parameter(description = "Imagen JPEG o PNG (máx. 5 MB)") @RequestPart("archivo") MultipartFile archivo,
+            Authentication auth
     ) {
+        service.verificarPuedeCambiarFoto(service.resolverId(id), auth.getName());
         return Map.of("fotoUrl", fotoService.guardar(service.resolverId(id), archivo));
     }
 

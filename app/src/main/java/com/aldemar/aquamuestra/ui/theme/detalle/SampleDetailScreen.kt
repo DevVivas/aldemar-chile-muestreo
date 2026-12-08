@@ -245,11 +245,17 @@ private fun FotoGrande(muestra: MuestraEntity) {
         .fillMaxWidth()
         .aspectRatio(4f / 3f)
         .clip(forma)
-    if (muestra.fotoPath != null && File(muestra.fotoPath).exists()) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val local = muestra.fotoPath?.takeIf { File(it).exists() }
+    val ruta by androidx.compose.runtime.produceState(local, muestra.id, local, muestra.actualizadoEn) {
+        value = local ?: com.aldemar.aquamuestra.data.remote.FotoRemota.obtener(context, muestra.id)
+    }
+    val foto = ruta
+    if (foto != null) {
         // Telephoto: pellizcar o tocar dos veces para ampliar. Las marcas del conteo van encima (solo lectura).
         val marcas = remember(muestra.marcasJson) { ConteoMarcas.marcasDesdeJson(muestra.marcasJson) }
         FotoZoomConMarcas(
-            fotoPath = muestra.fotoPath,
+            fotoPath = foto,
             marcas = marcas,
             descripcion = stringResource(R.string.det_foto_descripcion, muestra.id.take(8).uppercase(LOCALE_CL)),
             modifier = modifier.background(MaterialTheme.colorScheme.inverseSurface)

@@ -77,6 +77,9 @@ public class Muestra {
     @Column(name = "ajuste_manual")
     private Integer ajusteManual;
 
+    @Column(name = "marcas_json", columnDefinition = "TEXT")
+    private String marcasJson;
+
     /** Cuándo recibió el servidor el último cambio. */
     @Column(name = "actualizado_en", nullable = false)
     private LocalDateTime actualizadoEn;
@@ -134,6 +137,9 @@ public class Muestra {
 
     public Integer getAjusteManual() { return ajusteManual; }
     public void setAjusteManual(Integer ajusteManual) { this.ajusteManual = ajusteManual; }
+
+    public String getMarcasJson() { return marcasJson; }
+    public void setMarcasJson(String marcasJson) { this.marcasJson = marcasJson; }
 
     public LocalDateTime getActualizadoEn() { return actualizadoEn; }
     public void setActualizadoEn(LocalDateTime actualizadoEn) { this.actualizadoEn = actualizadoEn; }

@@ -26,7 +26,8 @@ public final class MuestraMapper {
                 m.getRevisadoPor(),
                 m.getActualizadoEn(),
                 m.getConteoMarcas(),
-                m.getAjusteManual()
+                m.getAjusteManual(),
+                m.getMarcasJson()
         );
     }
 
@@ -54,6 +55,7 @@ public final class MuestraMapper {
         m.setRevisadoPor(vacioANull(dto.revisadoPor()));
         m.setConteoMarcas(dto.conteoMarcas());
         m.setAjusteManual(dto.ajusteManual());
+        m.setMarcasJson(dto.marcasJson());
     }
 
     private static String vacioANull(String valor) {

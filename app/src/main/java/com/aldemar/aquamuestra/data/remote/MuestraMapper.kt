@@ -46,7 +46,8 @@ object MuestraMapper {
         revisadoPor = entidad.revisadoPor,
         actualizadoEn = null, // lo pone el servidor
         conteoMarcas = entidad.conteoMarcas,
-        ajusteManual = entidad.ajusteManual
+        ajusteManual = entidad.ajusteManual,
+        marcasJson = entidad.marcasJson
     )
 
     /**
@@ -75,6 +76,6 @@ object MuestraMapper {
         // así se mantiene cantidad = conteoMarcas + ajusteManual.
         conteoMarcas = dto.conteoMarcas ?: 0,
         ajusteManual = dto.ajusteManual ?: (dto.cantidad - (dto.conteoMarcas ?: 0)),
-        marcasJson = marcasJsonLocal
+        marcasJson = dto.marcasJson ?: marcasJsonLocal
     )
 }

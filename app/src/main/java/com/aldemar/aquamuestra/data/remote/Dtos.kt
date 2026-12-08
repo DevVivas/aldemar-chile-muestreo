@@ -36,8 +36,9 @@ data class MuestraDto(
     /** Individuos marcados sobre la foto. null en muestras antiguas del servidor. */
     val conteoMarcas: Int? = null,
     /** Ajuste manual del conteo (puede ser negativo). */
-    val ajusteManual: Int? = null
-    // marcasJson NO se envía: las posiciones de las marcas solo se guardan en el teléfono.
+    val ajusteManual: Int? = null,
+    /** Posiciones de las marcas del conteo. */
+    val marcasJson: String? = null
 )
 
 /** Cuerpo de PATCH /api/muestras/{id}/estado. */

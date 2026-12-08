@@ -13,6 +13,7 @@ import com.aldemar.aquasample.exception.ValidacionCampoException;
 import com.aldemar.aquasample.model.EstadoRevision;
 import com.aldemar.aquasample.model.Muestra;
 import com.aldemar.aquasample.model.Rol;
+import com.aldemar.aquasample.model.Usuario;
 import com.aldemar.aquasample.repository.MuestraRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -130,7 +131,9 @@ public class MuestraService {
         }
         Muestra nueva = new Muestra();
         nueva.setId(dto.id());
-        return guardar(dto, nueva);
+        Usuario u = usuarioService.obtener(username);
+        verificarDueno(u, dto.operador());
+        return guardar(dto, nueva, u);
     }
 
     /**
@@ -142,7 +145,8 @@ public class MuestraService {
         if (!id.equals(dto.id())) {
             throw new IdNoCoincideException(id, dto.id());
         }
-        Rol rol = usuarioService.obtener(username).getRol();
+        Usuario u = usuarioService.obtener(username);
+        Rol rol = u.getRol();
         verificarEstadoPermitido(rol, dto.estado());
         Muestra existente = repository.findById(id).orElse(null);
 
@@ -151,11 +155,15 @@ public class MuestraService {
         if (existente != null && existente.getEstado() == EstadoRevision.VALIDADA && rol == Rol.OPERARIO) {
             throw new MuestraYaValidadaException();
         }
+        verificarDueno(u, dto.operador());
+        if (existente != null) {
+            verificarDueno(u, existente.getOperador());
+        }
         boolean creada = existente == null;
 
         Muestra muestra = creada ? new Muestra() : existente;
         muestra.setId(id);
-        return new ResultadoUpsert(guardar(dto, muestra), creada);
+        return new ResultadoUpsert(guardar(dto, muestra, u), creada);
     }
 
     /**
@@ -192,6 +200,23 @@ public class MuestraService {
         }
     }
 
+    /** Un operario solo puede tocar sus propias muestras. */
+    private static void verificarDueno(Usuario u, String operador) {
+        if (u.getRol() == Rol.OPERARIO && (operador == null || !operador.trim().equalsIgnoreCase(u.getNombre().trim()))) {
+            throw new AccionNoPermitidaException("Solo puedes modificar tus propias muestras.");
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public void verificarPuedeCambiarFoto(String id, String username) {
+        Muestra m = repository.findById(id).orElseThrow(() -> new MuestraNoEncontradaException(id));
+        Usuario u = usuarioService.obtener(username);
+        verificarDueno(u, m.getOperador());
+        if (u.getRol() == Rol.OPERARIO && m.getEstado() == EstadoRevision.VALIDADA) {
+            throw new MuestraYaValidadaException();
+        }
+    }
+
     @Transactional
     public void eliminar(String id) {
         if (!repository.existsById(id)) {
@@ -200,8 +225,24 @@ public class MuestraService {
         repository.deleteById(id);
     }
 
-    private MuestraDto guardar(MuestraDto dto, Muestra muestra) {
+    private MuestraDto guardar(MuestraDto dto, Muestra muestra, Usuario u) {
+        EstadoRevision antes = muestra.getEstado();
+        String comentarioAntes = muestra.getComentarioRevision();
+        String revisorAntes = muestra.getRevisadoPor();
+        boolean revision = dto.estado() == EstadoRevision.OBSERVADA || dto.estado() == EstadoRevision.VALIDADA;
+        if (dto.estado() == EstadoRevision.OBSERVADA
+                && (dto.comentarioRevision() == null || dto.comentarioRevision().isBlank())) {
+            throw new ValidacionCampoException("comentario", "Para observar una muestra escribe qué debe corregir");
+        }
         MuestraMapper.copiarEnEntidad(dto, muestra);
+        // Los datos de revisión los decide el servidor, no el cliente.
+        if (revision) {
+            if (dto.estado() == EstadoRevision.VALIDADA) muestra.setComentarioRevision(null);
+            muestra.setRevisadoPor(antes == dto.estado() && revisorAntes != null ? revisorAntes : u.getNombre());
+        } else {
+            muestra.setComentarioRevision(dto.comentarioRevision() == null ? null : comentarioAntes);
+            muestra.setRevisadoPor(dto.revisadoPor() == null ? null : revisorAntes);
+        }
         muestra.setActualizadoEn(LocalDateTime.now());
         return MuestraMapper.toDto(repository.save(muestra));
     }

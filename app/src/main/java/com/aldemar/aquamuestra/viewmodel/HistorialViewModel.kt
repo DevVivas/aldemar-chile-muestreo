@@ -33,13 +33,17 @@ class HistorialViewModel(
     repository: MuestraRepository,
     private val reloj: () -> Long = { System.currentTimeMillis() },
     /** Filtro de estado con el que se abre (p. ej. "Por revisar" desde Inicio abre las ENVIADAS). */
-    estadoInicial: EstadoRevision? = null
+    estadoInicial: EstadoRevision? = null,
+    /** Si no es null (operario), solo se ven sus muestras. */
+    soloOperador: String? = null
 ) : ViewModel() {
 
     private val filtros = MutableStateFlow(FiltrosHistorial(estado = estadoInicial))
 
     val uiState: StateFlow<HistorialUiState> =
-        combine(repository.obtenerTodas(), filtros) { todas, f ->
+        combine(repository.obtenerTodas(), filtros) { lista, f ->
+            val todas = if (soloOperador == null) lista
+            else lista.filter { it.operador.trim().equals(soloOperador.trim(), ignoreCase = true) }
             HistorialUiState(
                 cargando = false,
                 muestras = FiltroMuestras.aplicar(todas, f),
