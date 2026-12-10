@@ -26,6 +26,7 @@ data class NewSampleUiState(
     /** Posiciones de las marcas (JSON, coordenadas 0..1 de la imagen). */
     val marcasJson: String? = null,
     val observaciones: String = "",
+    val pesoGramos: String = "",
     /** Fecha y hora de la muestra en milisegundos (epoch millis). */
     val fechaHora: Long = 0L,
     /** Ruta del archivo de la foto, o null si aún no hay foto. */

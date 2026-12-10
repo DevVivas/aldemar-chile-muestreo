@@ -83,5 +83,9 @@ class MuestraRepository(
      * Guarda tal cual una muestra que vino del servidor (ya viene con pendienteSync = false).
      * No avisa al sincronizador: no hay nada nuevo que subir.
      */
+    suspend fun idsSincronizadas(): List<String> = dao.idsSincronizadas()
+
+    suspend fun borrarSincronizada(id: String) = dao.borrarSincronizada(id)
+
     suspend fun guardarDesdeServidor(muestra: MuestraEntity) = dao.upsert(muestra)
 }

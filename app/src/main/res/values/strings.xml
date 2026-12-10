@@ -363,4 +363,7 @@
     <!-- Formulario en modo corrección -->
     <string name="muestra_correccion_titulo">Corrige lo que pidió el supervisor</string>
     <string name="muestra_correccion_por">Observación de %1$s</string>
+    <string name="muestra_seccion_peso">Peso de la muestra</string>
+    <string name="muestra_peso_hint">Gramos (opcional)</string>
+    <string name="det_peso">Peso de la muestra</string>
 </resources>

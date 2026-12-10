@@ -38,7 +38,8 @@ data class MuestraDto(
     /** Ajuste manual del conteo (puede ser negativo). */
     val ajusteManual: Int? = null,
     /** Posiciones de las marcas del conteo. */
-    val marcasJson: String? = null
+    val marcasJson: String? = null,
+    val pesoGramos: Int? = null
 )
 
 /** Cuerpo de PATCH /api/muestras/{id}/estado. */

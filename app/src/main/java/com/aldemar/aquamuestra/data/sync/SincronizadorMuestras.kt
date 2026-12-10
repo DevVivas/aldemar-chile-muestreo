@@ -127,8 +127,9 @@ class SincronizadorMuestras(
 
     // ------------------------------------------------------------------------------------- BAJAR
 
-    private suspend fun bajar(): ResultadoSync =
-        when (val r = llamarApi { api.listarMuestras() }) {
+    private suspend fun bajar(): ResultadoSync {
+        val sincronizadas = repository.idsSincronizadas()
+        return when (val r = llamarApi { api.listarMuestras() }) {
             is Resultado.Ok -> {
                 for (dto in r.datos) {
                     val local = repository.obtenerPorId(dto.id)
@@ -137,6 +138,9 @@ class SincronizadorMuestras(
                         MuestraMapper.aEntidad(dto, fotoPathLocal = local?.fotoPath, marcasJsonLocal = local?.marcasJson)
                     )
                 }
+                // Lo que ya estaba sincronizado y no viene del servidor fue eliminado allá.
+                val enServidor = r.datos.map { it.id }.toSet()
+                sincronizadas.filterNot { it in enServidor }.forEach { repository.borrarSincronizada(it) }
                 ResultadoSync.COMPLETO
             }
             Resultado.SinConexion -> ResultadoSync.REINTENTAR
@@ -147,6 +151,7 @@ class SincronizadorMuestras(
                 ResultadoSync.COMPLETO
             }
         }
+    }
 
     companion object {
         const val TAG = "SyncMuestras"

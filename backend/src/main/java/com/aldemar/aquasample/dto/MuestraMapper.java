@@ -27,7 +27,8 @@ public final class MuestraMapper {
                 m.getActualizadoEn(),
                 m.getConteoMarcas(),
                 m.getAjusteManual(),
-                m.getMarcasJson()
+                m.getMarcasJson(),
+                m.getPesoGramos()
         );
     }
 
@@ -56,6 +57,7 @@ public final class MuestraMapper {
         m.setConteoMarcas(dto.conteoMarcas());
         m.setAjusteManual(dto.ajusteManual());
         m.setMarcasJson(dto.marcasJson());
+        m.setPesoGramos(dto.pesoGramos());
     }
 
     private static String vacioANull(String valor) {

@@ -332,6 +332,18 @@ private fun NewSampleFormContent(
                 )
             }
 
+            Seccion(titulo = stringResource(R.string.muestra_seccion_peso)) {
+                OutlinedTextField(
+                    value = state.pesoGramos,
+                    onValueChange = viewModel::onPesoChange,
+                    placeholder = { Text(stringResource(R.string.muestra_peso_hint)) },
+                    singleLine = true,
+                    enabled = !bloqueado,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
             // ---------------------------------------------------------------- Observaciones
             Seccion(titulo = stringResource(R.string.muestra_seccion_observaciones)) {
                 val max = MuestraFormValidator.MAX_OBSERVACIONES

@@ -42,5 +42,7 @@ data class MuestraEntity(
      * Posición de cada marca como JSON [{"x":0.25,"y":0.6}, ...], con x e y entre 0 y 1
      * relativos a la imagen (no a la pantalla). Solo se guarda en el teléfono.
      */
-    val marcasJson: String? = null
+    val marcasJson: String? = null,
+    /** Peso de la muestra en gramos (opcional). */
+    val pesoGramos: Int? = null
 )

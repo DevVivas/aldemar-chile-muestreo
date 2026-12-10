@@ -61,7 +61,7 @@ class PreferenciasStore private constructor(context: Context) {
     /** Sesión actual, o null si no hay nadie con sesión iniciada. */
     val sesion: Flow<Sesion?> = datos.map { p ->
         val username = p[Claves.USERNAME]
-        val credencial = p[Claves.CREDENCIAL]
+        val credencial = p[Claves.CREDENCIAL]?.let(CifradoCredencial::descifrar)
         val rol = p[Claves.ROL]?.let { valor -> UserRole.entries.firstOrNull { it.name == valor } }
         if (username == null || credencial == null || rol == null) {
             null
@@ -77,7 +77,7 @@ class PreferenciasStore private constructor(context: Context) {
             p[Claves.USERNAME] = sesion.username
             p[Claves.NOMBRE] = sesion.nombre
             p[Claves.ROL] = sesion.rol.name
-            p[Claves.CREDENCIAL] = sesion.credencialBasic
+            p[Claves.CREDENCIAL] = CifradoCredencial.cifrar(sesion.credencialBasic)
         }
     }
 

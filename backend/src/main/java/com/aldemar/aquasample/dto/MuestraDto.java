@@ -91,6 +91,10 @@ public record MuestraDto(
         Integer ajusteManual,
 
         @Size(max = 20000, message = "Demasiadas marcas")
-        String marcasJson
+        String marcasJson,
+
+        @jakarta.validation.constraints.Min(value = 1, message = "El peso debe ser mayor que 0")
+        @jakarta.validation.constraints.Max(value = 100000, message = "El peso es demasiado alto")
+        Integer pesoGramos
 ) {
 }

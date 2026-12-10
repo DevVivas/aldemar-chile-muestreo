@@ -77,6 +77,9 @@ public class Muestra {
     @Column(name = "ajuste_manual")
     private Integer ajusteManual;
 
+    @Column(name = "peso_gramos")
+    private Integer pesoGramos;
+
     @Column(name = "marcas_json", columnDefinition = "TEXT")
     private String marcasJson;
 
@@ -137,6 +140,9 @@ public class Muestra {
 
     public Integer getAjusteManual() { return ajusteManual; }
     public void setAjusteManual(Integer ajusteManual) { this.ajusteManual = ajusteManual; }
+
+    public Integer getPesoGramos() { return pesoGramos; }
+    public void setPesoGramos(Integer pesoGramos) { this.pesoGramos = pesoGramos; }
 
     public String getMarcasJson() { return marcasJson; }
     public void setMarcasJson(String marcasJson) { this.marcasJson = marcasJson; }

@@ -10,6 +10,13 @@ import kotlinx.coroutines.flow.Flow
 interface MuestraDao {
 
     /** Inserta la muestra o, si ya existe una con el mismo id, la reemplaza (upsert). */
+    @Query("SELECT id FROM muestras WHERE pendienteSync = 0")
+    suspend fun idsSincronizadas(): List<String>
+
+    /** Nunca borra cambios que aún no se han subido. */
+    @Query("DELETE FROM muestras WHERE id = :id AND pendienteSync = 0")
+    suspend fun borrarSincronizada(id: String)
+
     @Upsert
     suspend fun upsert(muestra: MuestraEntity)
 

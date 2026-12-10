@@ -228,6 +228,11 @@ private fun ContenidoDetalle(muestra: MuestraEntity, state: DetalleUiState) {
             )
         }
         DatosMuestreo(muestra)
+        muestra.pesoGramos?.let {
+            Seccion(titulo = stringResource(R.string.det_peso), icono = Icons.AutoMirrored.Filled.Assignment) {
+                Text("$it g", style = MaterialTheme.typography.bodyLarge)
+            }
+        }
         Observaciones(muestra.observaciones)
         Evolucion(state.evolucion)
         Spacer(Modifier.height(8.dp))

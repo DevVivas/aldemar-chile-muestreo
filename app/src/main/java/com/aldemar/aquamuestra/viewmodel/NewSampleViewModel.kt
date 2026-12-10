@@ -64,6 +64,7 @@ class NewSampleViewModel(
                         ajusteManual = m.ajusteManual,
                         marcasJson = m.marcasJson,
                         observaciones = m.observaciones,
+                        pesoGramos = m.pesoGramos?.toString().orEmpty(),
                         fechaHora = m.fechaHora,
                         fotoPath = m.fotoPath
                     )
@@ -78,6 +79,7 @@ class NewSampleViewModel(
     fun onConcesionChange(valor: String) = editar { copy(concesion = valor) }
     fun onTrenChange(valor: String) = editar { copy(tren = valor) }
     fun onLineaChange(valor: String) = editar { copy(linea = valor) }
+    fun onPesoChange(valor: String) = editar { copy(pesoGramos = valor.filter { it.isDigit() }.take(6)) }
     fun onObservacionesChange(valor: String) = editar { copy(observaciones = valor) }
 
     /** Solo acepta dígitos (el teclado es numérico, pero se puede pegar texto). */
@@ -180,6 +182,7 @@ class NewSampleViewModel(
         ajusteManual = ajusteManual,
         marcasJson = marcasJson,
         observaciones = observaciones.trim(),
+        pesoGramos = pesoGramos.toIntOrNull(),
         estado = estado,
         fotoPath = fotoPath,
         pendienteSync = true,
